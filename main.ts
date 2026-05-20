@@ -1885,6 +1885,18 @@ namespace EtBuggy {
         fieldcolor = color
     }
 
+    //% block="honk %cnt times"
+    //% block.loc.nl="toeter %cnt keer"
+    export function claxon(cnt: number = 1) {
+        while (cnt) {
+            music.ringTone(700)
+            basic.pause(500)
+            music.stopAllSounds()
+            basic.pause(100)
+            cnt--
+        }
+    }
+
     //% block="release the power from the work motor"
     //% block.loc.nl="haal de kracht van de werkmotor af"
     export function coastServo() {
@@ -1996,3 +2008,8 @@ namespace EtBuggy {
 /////////////////////
 //  END EXTENSION  //
 /////////////////////
+
+function toeter() {
+    EtBuggy.claxon(3)
+}
+etinput.registerStartHandler(toeter)
